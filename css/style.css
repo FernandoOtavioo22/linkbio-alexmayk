@@ -1,0 +1,104 @@
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --preto:#000;--grafite:#1d1e20;--chumbo:#3b3d41;--cinza:#a9acb1;--prata:#dcdee1;--branco:#fff;
+  --latao:#c9ab6c; /* só nas estrelas */
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--preto);-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--branco);line-height:1.4;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pagina{position:relative;overflow:hidden;background:linear-gradient(#000 0,#000 560px,#232427 1000px,#17181a 100%)}
+
+/* capa */
+.capa{position:relative;height:min(150vw,640px);max-height:86svh;min-height:480px}
+.capa-foto{transform-origin:50% 35%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
+  -webkit-mask-image:linear-gradient(#000 48%,transparent 88%);mask-image:linear-gradient(#000 48%,transparent 88%)}
+.insta{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));right:16px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgb(0 0 0/.55)}
+.insta svg{width:24px}
+.capa-texto{position:absolute;inset:auto 0 0;padding:0 24px;text-align:center}
+.logo{position:relative;width:min(84%,370px);margin:auto}
+.logo img{width:100%;height:auto}
+.reflexo{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url(../img/logo.svg) center/100% 100% no-repeat;mask:url(../img/logo.svg) center/100% 100% no-repeat}
+.capa p{margin-top:14px;font-size:1rem;color:var(--prata)}
+.setas{width:24px;margin:16px auto 0;color:var(--cinza)}
+
+/* cards */
+.cards{position:relative;display:grid;gap:60px;padding:66px 16px 48px;max-width:520px;margin:auto}
+/* ripas verticais, como a divisória preta do salão */
+.cards::before{content:"";position:absolute;inset:0 -100vw;z-index:0;background:repeating-linear-gradient(98deg,rgb(0 0 0/.34) 0 9px,transparent 9px 46px);-webkit-mask-image:linear-gradient(transparent,#000 260px);mask-image:linear-gradient(transparent,#000 260px)}
+.card{--rx:0deg;--ry:0deg;--s:1;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));position:relative;z-index:1;display:grid;align-items:center;min-height:212px;border-radius:22px;
+  background:linear-gradient(115deg,var(--chumbo),var(--grafite) 62%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 18px 30px -12px rgb(0 0 0/.7);transition:transform .18s}
+.card.dir{background:linear-gradient(245deg,var(--chumbo),var(--grafite) 62%)}
+.card:active{--s:.98}
+.card.esq{grid-template-columns:41% 1fr}
+.card.dir{grid-template-columns:1fr 41%}
+.texto{display:block;padding:22px 16px 22px 8px;position:relative}
+.dir .texto{padding:22px 6px 22px 20px;grid-area:1/1}
+.texto strong{display:block;font-size:clamp(1.4rem,6.400vw,1.75rem);font-weight:750;font-stretch:108%;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.desc{display:block;margin-top:8px;font-size:.94rem;color:#c6c8cc}
+.botao{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 15px 11px 13px;border-radius:99px;background:linear-gradient(#fff,#c4c7cc);color:#000;font-size:.92rem;font-weight:680;white-space:nowrap}
+.botao svg{width:18px;height:18px;flex:none}
+.nota{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:8px;font-size:.94rem;color:#c6c8cc}
+.nota b{font-size:1.25rem;color:#fff}
+.nota svg{width:92px;color:var(--latao)}
+.nota span{flex-basis:100%}
+
+/* a figura sai por cima do card e é cortada só na base */
+.figura{position:absolute;bottom:0;top:-44px;width:43%;overflow:hidden;border-radius:0 0 22px 22px}
+.esq .figura{left:0}.dir .figura{right:0}
+.esq .texto{grid-column:2}
+.figura img{position:absolute;height:auto}
+.iphone .figura img{width:134px;left:12px;top:12px;transform:translateY(var(--p,0px)) rotate(-7deg)}
+.android .figura img{width:126px;right:12px;top:12px;transform:translateY(var(--p,0px)) rotate(7deg)}
+.avaliar .figura{top:-52px;width:47%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
+.avaliar .figura img{width:238px;left:-24px;top:0;transform:translateY(var(--p,0px))}
+
+.local{min-height:0;overflow:hidden;display:block;background:var(--grafite)}
+.fachada{transform:translateY(calc(var(--p,0px)*.7)) scale(1.03);transform-origin:50% 100%;width:100%;height:auto;aspect-ratio:3/2.1;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.local .texto{padding:0 20px 24px;margin-top:-22px}
+
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (hover:hover){.card:hover .botao{background:#fff}}
+
+/* 1. abertura: a foto surge do preto e assenta devagar; o logo vem logo depois */
+.intro .capa-foto,.intro .logo,.intro .capa p{opacity:0}
+.intro.acesa .capa-foto{animation:surge 1.4s cubic-bezier(.22,.7,.25,1) both,assenta 2.4s cubic-bezier(.16,.8,.3,1) both}
+.intro.acesa .logo{animation:surge .9s .35s ease-out both}
+.intro.acesa .capa p{animation:surge .9s .5s ease-out both}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+@keyframes assenta{from{transform:scale(1.05)}to{transform:none}}
+
+/* 2. reflexo metálico: passa uma vez no logo e uma vez em cada botão */
+.reflexo::before,.botao::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;transform:translateX(-120%) skewX(-18deg);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgb(60 63 68/.5) 28%,#fff 44% 56%,rgb(60 63 68/.5) 72%,transparent)}
+.intro.acesa .reflexo::before{animation:reflexo 1.1s 1.3s ease-in-out both}
+.anima .visto .botao::after{animation:reflexo .9s .55s ease-in-out both}
+@keyframes reflexo{to{transform:translateX(340%) skewX(-18deg)}}
+
+.botao::after{z-index:-1}
+
+/* 3. profundidade: --p, --rx e --ry vêm do main.js */
+.anima .figura img{translate:0 90px;transition:translate .6s cubic-bezier(.2,.9,.25,1)}
+.anima .visto .figura img{translate:0 0}
+
+/* computador: retrato fixo à esquerda, links à direita */
+@media (min-width:900px){
+  .pagina{display:grid;grid-template-columns:minmax(0,1fr) minmax(520px,1fr);overflow:clip;background:linear-gradient(90deg,#000 45%,#232427)}
+  .capa{position:sticky;top:0;z-index:1;background:#000;height:100vh;max-height:none}
+  .capa-foto{object-position:50% 20%}
+  .capa-texto{bottom:36px}
+  .setas{display:none}
+  .capa-foto{-webkit-mask-image:linear-gradient(#000 48%,transparent 88%),linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(#000 48%,transparent 88%),linear-gradient(90deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .iphone .figura img{width:160px;left:26px}.android .figura img{width:160px;right:26px}
+  .avaliar .figura img{width:270px;left:-14px}
+  .cards{width:100%;padding:100px 24px 64px;margin:0 auto;max-width:568px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:359px){
+  .card.esq{grid-template-columns:37% 1fr}.card.dir{grid-template-columns:1fr 33%}
+  .iphone .figura img,.android .figura img{width:94px}.avaliar .figura{width:40%}.avaliar .figura img{width:236px;left:-50px}
+  .texto strong{font-size:1.22rem}.desc,.nota{font-size:.86rem}
+  .botao{padding:10px 11px;font-size:.82rem;gap:6px}
+}
